@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://t0205ouwaaju"]
+
+[node name="CanvasLayer" type="CanvasLayer"]
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Skor" type="Label" parent="Control"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "SCORE "
+
+[node name="Coin" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 25.0
+offset_right = 46.0
+offset_bottom = 48.0
+text = "COINS  "

@@ -1,0 +1,122 @@
+[gd_scene load_steps=18 format=3 uid="uid://c0cf27ribiu3s"]
+
+[ext_resource type="Script" uid="uid://btwnkqw0t8o7r" path="res://Scripts/player.gd" id="1_pu2lt"]
+[ext_resource type="Texture2D" uid="uid://cv8unndvj6hsd" path="res://Assets/Graphics/Rolling/Frame 1.png" id="2_7dp3o"]
+[ext_resource type="Texture2D" uid="uid://b68ufv0571y0y" path="res://Assets/Graphics/Rolling/Frame 2.png" id="3_h4iuc"]
+[ext_resource type="Texture2D" uid="uid://bnjb173s35uii" path="res://Assets/Graphics/Rolling/Frame 3.png" id="4_fd4e3"]
+[ext_resource type="Texture2D" uid="uid://csbwascping65" path="res://Assets/Graphics/Jump 2/Frame 1+.png" id="4_pu2lt"]
+[ext_resource type="Texture2D" uid="uid://tyo3x5rvf0wd" path="res://Assets/Graphics/Run 2/Frame 1.png" id="5_f1ek2"]
+[ext_resource type="Texture2D" uid="uid://cqwtdj8xfr56g" path="res://Assets/Graphics/Rolling/Frame 4.png" id="5_qqcod"]
+[ext_resource type="Texture2D" uid="uid://b5i8uy5cda4uo" path="res://Assets/Graphics/Jump 2/Frame 2+.png" id="5_ukyrk"]
+[ext_resource type="Texture2D" uid="uid://bvdaj76fs733t" path="res://Assets/Graphics/Jump 2/Frame 3+.png" id="6_7dp3o"]
+[ext_resource type="Texture2D" uid="uid://dme00kfk5pmhs" path="res://Assets/Graphics/Run 2/Frame 2.png" id="6_tx1dd"]
+[ext_resource type="Texture2D" uid="uid://rt8ymefrbwl6" path="res://Assets/Graphics/Run 2/Frame 3.png" id="7_gymyn"]
+[ext_resource type="Texture2D" uid="uid://cytx4y8yjik1i" path="res://Assets/Graphics/Jump 2/Frame 4.png" id="7_h4iuc"]
+[ext_resource type="Texture2D" uid="uid://cjw48nra3qxo2" path="res://Assets/Graphics/Run 2/Frame 4.png" id="8_pu2lt"]
+[ext_resource type="AudioStream" uid="uid://bwtja6n5f6lyj" path="res://Assets/Audio/JumpAudio.mp3" id="12_pu2lt"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wpjfl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_7dp3o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_h4iuc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_fd4e3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_qqcod")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_7dp3o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_h4iuc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_fd4e3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_qqcod")
+}],
+"loop": true,
+"name": &"Dive",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_h4iuc")
+}],
+"loop": true,
+"name": &"Float",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_pu2lt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ukyrk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_7dp3o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_h4iuc")
+}],
+"loop": false,
+"name": &"Jump",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_f1ek2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_tx1dd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_gymyn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_pu2lt")
+}],
+"loop": true,
+"name": &"Run",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bi64h"]
+size = Vector2(103.226, 270.968)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pu2lt"]
+size = Vector2(11.4695, 22.9391)
+
+[node name="Player" type="CharacterBody2D"]
+modulate = Color(0.733333, 0.733333, 1, 1)
+position = Vector2(-1, 0)
+scale = Vector2(0.31, 0.31)
+script = ExtResource("1_pu2lt")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+modulate = Color(0.733333, 0.733333, 1, 1)
+texture_filter = 1
+position = Vector2(3.22581, 25.8064)
+sprite_frames = SubResource("SpriteFrames_wpjfl")
+animation = &"Float"
+
+[node name="CollisionShapeRunning" type="CollisionShape2D" parent="."]
+position = Vector2(48.3871, 25.8064)
+shape = SubResource("RectangleShape2D_bi64h")
+
+[node name="CollisionShapeJumping" type="CollisionShape2D" parent="."]
+position = Vector2(48.3871, -6.45162)
+scale = Vector2(9, 9)
+shape = SubResource("RectangleShape2D_pu2lt")
+
+[node name="JumpAudio" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(3.22581, 38.7097)
+stream = ExtResource("12_pu2lt")
